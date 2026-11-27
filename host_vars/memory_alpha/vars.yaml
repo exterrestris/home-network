@@ -389,15 +389,18 @@ other_mounts:
   - path: /mnt/zfs
 
 remove_mounts:
+
 ### tigattack.mergerfs
 mergerfs_mounts:
   - path: /mnt/media/shows/downloads
     branches:
-      - "{{ media_downloads_mountpoint }}/media/shows/Download*"
+      - "{{ media_downloads_mountpoint }}/media/shows/sonarr=NC"
+      - "{{ media_downloads_mountpoint }}/media/shows/downloads"
     options: "{{ mergerfs_opts }},category.create={{ mergerfs_policy }},x-systemd.requires=zfs-mount.service"
   - path: /mnt/media/movies/downloads
     branches:
-      - "{{ media_downloads_mountpoint }}/media/movies/Download*"
+      - "{{ media_downloads_mountpoint }}/media/movies/radarr*=NC"
+      - "{{ media_downloads_mountpoint }}/media/movies/downloads"
     options: "{{ mergerfs_opts }},category.create={{ mergerfs_policy }},x-systemd.requires=zfs-mount.service"
   - path: /mnt/downloads/torrents
     branches:
