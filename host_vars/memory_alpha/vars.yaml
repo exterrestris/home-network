@@ -867,6 +867,7 @@ compose_projects:
       - name: sonarr
         image:
           name: linuxserver/sonarr
+          tag: '4.0.20'
         environment:
           - PUID={{ (container_users | selectattr('username', 'equalto', 'sonarr') | list | first).uid }}
           - PGID={{ (nas_groups | selectattr('name', 'equalto', 'media') | list | first).gid }}
@@ -920,6 +921,7 @@ compose_projects:
       - name: radarr
         image:
           name: linuxserver/radarr
+          tag: '7.0.3'
         environment:
           - PUID={{ (container_users | selectattr('username', 'equalto', 'radarr') | list | first).uid }}
           - PGID={{ (nas_groups | selectattr('name', 'equalto', 'media') | list | first).gid }}
@@ -965,6 +967,7 @@ compose_projects:
       - name: radarr-1080
         image:
           name: linuxserver/radarr
+          tag: '7.0.3'
         environment:
           - PUID={{ (container_users | selectattr('username', 'equalto', 'radarr') | list | first).uid }}
           - PGID={{ (nas_groups | selectattr('name', 'equalto', 'media') | list | first).gid }}
@@ -1018,7 +1021,7 @@ compose_projects:
       - name: prowlarr
         image:
           name: linuxserver/prowlarr
-          tag: develop
+          tag: '3.1.0'
         environment:
           - PUID={{ (container_users | selectattr('username', 'equalto', 'prowlarr') | list | first).uid }}
           - PGID={{ (nas_groups | selectattr('name', 'equalto', 'media') | list | first).gid }}
