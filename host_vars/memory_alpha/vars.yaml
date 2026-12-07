@@ -389,15 +389,18 @@ other_mounts:
   - path: /mnt/zfs
 
 remove_mounts:
+
 ### tigattack.mergerfs
 mergerfs_mounts:
   - path: /mnt/media/shows/downloads
     branches:
-      - "{{ media_downloads_mountpoint }}/media/shows/Download*"
+      - "{{ media_downloads_mountpoint }}/media/shows/sonarr=NC"
+      - "{{ media_downloads_mountpoint }}/media/shows/downloads"
     options: "{{ mergerfs_opts }},category.create={{ mergerfs_policy }},x-systemd.requires=zfs-mount.service"
   - path: /mnt/media/movies/downloads
     branches:
-      - "{{ media_downloads_mountpoint }}/media/movies/Download*"
+      - "{{ media_downloads_mountpoint }}/media/movies/radarr*=NC"
+      - "{{ media_downloads_mountpoint }}/media/movies/downloads"
     options: "{{ mergerfs_opts }},category.create={{ mergerfs_policy }},x-systemd.requires=zfs-mount.service"
   - path: /mnt/downloads/torrents
     branches:
@@ -864,6 +867,7 @@ compose_projects:
       - name: sonarr
         image:
           name: linuxserver/sonarr
+          tag: '4.0.20'
         environment:
           - PUID={{ (container_users | selectattr('username', 'equalto', 'sonarr') | list | first).uid }}
           - PGID={{ (nas_groups | selectattr('name', 'equalto', 'media') | list | first).gid }}
@@ -917,6 +921,7 @@ compose_projects:
       - name: radarr
         image:
           name: linuxserver/radarr
+          tag: '7.0.3'
         environment:
           - PUID={{ (container_users | selectattr('username', 'equalto', 'radarr') | list | first).uid }}
           - PGID={{ (nas_groups | selectattr('name', 'equalto', 'media') | list | first).gid }}
@@ -962,6 +967,7 @@ compose_projects:
       - name: radarr-1080
         image:
           name: linuxserver/radarr
+          tag: '7.0.3'
         environment:
           - PUID={{ (container_users | selectattr('username', 'equalto', 'radarr') | list | first).uid }}
           - PGID={{ (nas_groups | selectattr('name', 'equalto', 'media') | list | first).gid }}
@@ -1015,7 +1021,7 @@ compose_projects:
       - name: prowlarr
         image:
           name: linuxserver/prowlarr
-          tag: develop
+          tag: '3.1.0'
         environment:
           - PUID={{ (container_users | selectattr('username', 'equalto', 'prowlarr') | list | first).uid }}
           - PGID={{ (nas_groups | selectattr('name', 'equalto', 'media') | list | first).gid }}
