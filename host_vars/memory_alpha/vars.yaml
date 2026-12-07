@@ -1208,9 +1208,9 @@ compose_projects:
             owner: metube
             group: metube
             mode: "640"
-        user: >-
-          {{ (container_users | selectattr('username', 'equalto', 'metube') | list | first).uid }}:
-          {{ (nas_groups | selectattr('name', 'equalto', 'downloads') | list | first).gid }}
+        user:
+          user: "{{ (container_users | selectattr('username', 'equalto', 'metube') | list | first).uid }}"
+          group: "{{ (nas_groups | selectattr('name', 'equalto', 'downloads') | list | first).gid }}"
         networks:
           - proxy
           - vpn
