@@ -1180,7 +1180,7 @@ compose_projects:
             target: /state
             owner: metube
             group: metube
-            mode: "755"
+            mode: "750"
           - source: metube/yt-dlp
             target: /etc/yt-dlp/plugins/custom/yt_dlp_plugins/
             owner: metube
@@ -1201,13 +1201,13 @@ compose_projects:
             file: metube/ytdlp-options.json
             owner: metube
             group: metube
-            mode: "755"
+            mode: "640"
           - source: metube/ytdlp-presets.json
             target: /etc/ytdlp-presets.json
             file: metube/ytdlp-presets.json
             owner: metube
             group: metube
-            mode: "755"
+            mode: "640"
         user: >-
           {{ (container_users | selectattr('username', 'equalto', 'metube') | list | first).uid }}:
           {{ (nas_groups | selectattr('name', 'equalto', 'downloads') | list | first).gid }}
