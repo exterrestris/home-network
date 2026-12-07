@@ -1182,10 +1182,20 @@ compose_projects:
             group: metube
             mode: "755"
           - source: metube/yt-dlp
-            target: /etc/yt-dlp
+            target: /etc/yt-dlp/plugins/custom/yt_dlp_plugins/
             owner: metube
             group: metube
-            mode: "755"
+            mode: "750"
+            contents:
+              - name: extractor/kaiielle.py
+                file: metube/extractors/kaiielle.py
+                mode: "640"
+              - name: extractor/vidyard.py
+                file: metube/extractors/vidyard.py
+                mode: "640"
+              - name: extractor/patreon.py
+                file: metube/extractors/patreon.py
+                mode: "640"
           - source: metube/ytdlp-options.json
             target: /etc/ytdlp-options.json
             file: metube/ytdlp-options.json
