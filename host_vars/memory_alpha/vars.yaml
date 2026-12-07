@@ -1180,27 +1180,37 @@ compose_projects:
             target: /state
             owner: metube
             group: metube
-            mode: "755"
+            mode: "750"
           - source: metube/yt-dlp
-            target: /etc/yt-dlp
+            target: /etc/yt-dlp/plugins/custom/yt_dlp_plugins/
             owner: metube
             group: metube
-            mode: "755"
+            mode: "750"
+            contents:
+              - name: extractor/kaiielle.py
+                file: metube/extractors/kaiielle.py
+                mode: "640"
+              - name: extractor/vidyard.py
+                file: metube/extractors/vidyard.py
+                mode: "640"
+              - name: extractor/patreon.py
+                file: metube/extractors/patreon.py
+                mode: "640"
           - source: metube/ytdlp-options.json
             target: /etc/ytdlp-options.json
             file: metube/ytdlp-options.json
             owner: metube
             group: metube
-            mode: "755"
+            mode: "640"
           - source: metube/ytdlp-presets.json
             target: /etc/ytdlp-presets.json
             file: metube/ytdlp-presets.json
             owner: metube
             group: metube
-            mode: "755"
-        user: >-
-          {{ (container_users | selectattr('username', 'equalto', 'metube') | list | first).uid }}:
-          {{ (nas_groups | selectattr('name', 'equalto', 'downloads') | list | first).gid }}
+            mode: "640"
+        user:
+          user: "{{ (container_users | selectattr('username', 'equalto', 'metube') | list | first).uid }}"
+          group: "{{ (nas_groups | selectattr('name', 'equalto', 'downloads') | list | first).gid }}"
         networks:
           - proxy
           - vpn
